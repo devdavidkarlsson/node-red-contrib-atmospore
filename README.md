@@ -12,6 +12,8 @@
 
 Node-RED nodes for the [Atmospore Pollen Forecast API](https://atmospore.com) — point forecasts, area averages, and top species rankings. Trigger automations based on forecasted pollen levels.
 
+![Flow example: pollen forecast triggers Alexa announcement and air purifier boost mode](assets/flow-example.png)
+
 ## Nodes
 
 | Node | Description |
