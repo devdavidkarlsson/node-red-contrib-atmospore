@@ -1,0 +1,64 @@
+<script type="text/javascript">
+    RED.nodes.registerType('atmospore-pollen-area', {
+        category: 'Atmospore',
+        color: '#7fb069',
+        defaults: {
+            name: { value: '' },
+            configNode: { value: '', type: 'atmospore-config', required: true },
+            forecastDays: { value: 1 },
+            species: { value: 'all' },
+            radius: { value: 25000 },
+        },
+        inputs: 1,
+        outputs: 1,
+        icon: 'font-awesome/fa-map-o',
+        label: function() { return this.name || 'pollen area'; },
+        paletteLabel: 'pollen area',
+    });
+</script>
+
+<script type="text/html" data-template-name="atmospore-pollen-area">
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+        <input type="text" id="node-input-name" placeholder="Name">
+    </div>
+    <div class="form-row">
+        <label for="node-input-configNode"><i class="fa fa-cog"></i> Config</label>
+        <input type="text" id="node-input-configNode">
+    </div>
+    <div class="form-row">
+        <label for="node-input-forecastDays"><i class="fa fa-calendar"></i> Days</label>
+        <input type="number" id="node-input-forecastDays" min="1" max="14" style="width:60px"> <span style="color:#aaa">(1–14)</span>
+    </div>
+    <div class="form-row">
+        <label for="node-input-species"><i class="fa fa-filter"></i> Species</label>
+        <select id="node-input-species" style="width:70%">
+            <option value="all">All</option>
+            <option value="tree">Trees only</option>
+            <option value="grass">Grass only</option>
+            <option value="weed">Weeds only</option>
+        </select>
+    </div>
+    <div class="form-row">
+        <label for="node-input-radius"><i class="fa fa-circle-o"></i> Radius</label>
+        <input type="number" id="node-input-radius" min="1" max="50000" style="width:80px"> <span style="color:#aaa">meters (max 50 000)</span>
+    </div>
+</script>
+
+<script type="text/html" data-help-name="atmospore-pollen-area">
+    <p>Average, minimum, and maximum pollen levels across a configurable radius. Good for regional risk assessment.</p>
+    <h3>Inputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">any</span></dt><dd>Triggers a fetch.</dd>
+        <dt class="optional">lat / lon <span class="property-type">number</span></dt><dd>Override coordinates.</dd>
+        <dt class="optional">dt <span class="property-type">string</span></dt><dd>Start date (YYYY-MM-DD). Defaults to today.</dd>
+        <dt class="optional">forecastDays <span class="property-type">number</span></dt><dd>Number of days (1–14).</dd>
+        <dt class="optional">radius <span class="property-type">number</span></dt><dd>Search radius in meters (max 50 000).</dd>
+        <dt class="optional">species <span class="property-type">string</span></dt><dd><code>all</code>, <code>tree</code>, <code>grass</code>, <code>weed</code>, or comma-separated species.</dd>
+    </dl>
+    <h3>Outputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd><code>data[]</code> — one entry per day. Each species has <code>avg</code>, <code>min</code>, <code>max</code>, and <code>risk_level</code>.</dd>
+    </dl>
+</script>

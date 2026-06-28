@@ -1,0 +1,35 @@
+<script type="text/javascript">
+    RED.nodes.registerType('atmospore-species', {
+        category: 'Atmospore',
+        color: '#7fb069',
+        defaults: {
+            name: { value: '' },
+            configNode: { value: '', type: 'atmospore-config', required: true },
+        },
+        inputs: 1,
+        outputs: 1,
+        icon: 'font-awesome/fa-list',
+        label: function() { return this.name || 'species metadata'; },
+        paletteLabel: 'species metadata',
+    });
+</script>
+
+<script type="text/html" data-template-name="atmospore-species">
+    <div class="form-row">
+        <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+        <input type="text" id="node-input-name" placeholder="Name">
+    </div>
+    <div class="form-row">
+        <label for="node-input-configNode"><i class="fa fa-cog"></i> Config</label>
+        <input type="text" id="node-input-configNode">
+    </div>
+</script>
+
+<script type="text/html" data-help-name="atmospore-species">
+    <p>Fetches metadata for all 21 supported pollen species — display names, categories, and risk thresholds. No API quota consumed. Cache this response and refresh infrequently.</p>
+    <h3>Outputs</h3>
+    <dl class="message-properties">
+        <dt>payload <span class="property-type">object</span></dt>
+        <dd><code>data</code> — object keyed by species identifier, each with <code>display_name</code>, <code>category</code>, <code>names</code> (multilingual), and <code>risk_thresholds</code>.</dd>
+    </dl>
+</script>

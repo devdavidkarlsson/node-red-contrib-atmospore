@@ -1,0 +1,79 @@
+<script type="text/javascript">
+    RED.nodes.registerType('atmospore-config', {
+        category: 'config',
+        defaults: {
+            name: { value: '' },
+            defaultLat: { value: '' },
+            defaultLon: { value: '' },
+        },
+        credentials: {
+            apiKey: { type: 'password' },
+        },
+        label: function() { return this.name || 'Atmospore'; },
+        oneditprepare: function() {
+            var configNodeId = this.id;
+            $('#atmospore-test-btn').on('click', function() {
+                var btn = $(this);
+                var status = $('#atmospore-test-status');
+                var tokens = RED.settings.get('auth-tokens');
+                var authHeader = tokens ? { 'Authorization': 'Bearer ' + tokens.access_token } : {};
+
+                btn.prop('disabled', true);
+                status.css('color', '#aaa').text('Testing...');
+
+                function handleResult(result) {
+                    status.css('color', result.ok ? '#009900' : '#c00')
+                          .text(result.ok ? '✓ API key valid.' : '✗ ' + result.error);
+                    btn.prop('disabled', false);
+                }
+
+                if (configNodeId) {
+                    $.ajax({
+                        url: '/atmospore/test-node?configId=' + encodeURIComponent(configNodeId),
+                        type: 'GET', headers: authHeader,
+                        success: handleResult,
+                        error: function(xhr) { status.css('color','#c00').text('✗ Request failed: ' + xhr.status); btn.prop('disabled', false); }
+                    });
+                } else {
+                    var apiKey = $('#node-config-input-apiKey').val();
+                    if (!apiKey) { status.css('color','#c00').text('Enter an API key first.'); btn.prop('disabled', false); return; }
+                    $.ajax({
+                        url: '/atmospore/test-key', method: 'POST',
+                        contentType: 'application/json', headers: authHeader,
+                        data: JSON.stringify({ apiKey: apiKey }),
+                        success: handleResult,
+                        error: function(xhr) { status.css('color','#c00').text('✗ Request failed: ' + xhr.status); btn.prop('disabled', false); }
+                    });
+                }
+            });
+        },
+    });
+</script>
+
+<script type="text/html" data-template-name="atmospore-config">
+    <div class="form-row">
+        <label for="node-config-input-name"><i class="fa fa-tag"></i> Name</label>
+        <input type="text" id="node-config-input-name" placeholder="Atmospore">
+    </div>
+    <div class="form-row">
+        <label for="node-config-input-apiKey"><i class="fa fa-key"></i> API Key</label>
+        <input type="password" id="node-config-input-apiKey" placeholder="API key from atmospore.com">
+    </div>
+    <div class="form-row">
+        <label></label>
+        <button type="button" id="atmospore-test-btn" class="red-ui-button">Test API key</button>
+        <span id="atmospore-test-status" style="margin-left:10px;font-size:0.9em"></span>
+    </div>
+    <div class="form-row">
+        <label for="node-config-input-defaultLat"><i class="fa fa-map-marker"></i> Default Lat</label>
+        <input type="number" id="node-config-input-defaultLat" placeholder="e.g. 59.9139" step="any" style="width:40%">
+        <label style="width:auto;margin-left:10px"> Lon</label>
+        <input type="number" id="node-config-input-defaultLon" placeholder="e.g. 10.7522" step="any" style="width:40%">
+    </div>
+</script>
+
+<script type="text/html" data-help-name="atmospore-config">
+    <p>Configuration node for the Atmospore Pollen Forecast API.</p>
+    <p>Get your API key from <a href="https://atmospore.com" target="_blank">atmospore.com</a> account settings.</p>
+    <p><strong>Default Lat/Lon</strong> is used by all pollen nodes unless overridden by <code>msg.lat</code> / <code>msg.lon</code> at runtime.</p>
+</script>
