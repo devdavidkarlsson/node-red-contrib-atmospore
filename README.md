@@ -58,8 +58,11 @@ Interpolated pollen forecast at a specific coordinate. Returns one entry per day
   "date": "2026-06-28",
   "overall_risk": "high",
   "species": {
-    "birch": { "value": 142, "risk_level": "high", "display_name": "Birch", "category": "tree" },
-    "grass": { "value": 12,  "risk_level": "low",  "display_name": "Grass", "category": "grass" }
+    "pinaceae": { "value": 124.6, "risk_level": "high",     "display_name": "Pine family",   "category": "tree"  },
+    "timothy":  { "value": 40.8,  "risk_level": "high",     "display_name": "Timothy Grass", "category": "grass" },
+    "poa":      { "value": 29.1,  "risk_level": "high",     "display_name": "Bluegrass",     "category": "grass" },
+    "urtica":   { "value": 31.6,  "risk_level": "moderate", "display_name": "Nettle",        "category": "weed"  },
+    "birch":    { "value": 0,     "risk_level": "low",      "display_name": "Birch",         "category": "tree"  }
   }
 }
 ```
@@ -88,7 +91,7 @@ Top contributing species over a date range, ranked by severity. Good for a daily
 
 ### atmospore-species
 
-Returns metadata for all 21 supported species — display names, multilingual names, categories, and risk thresholds. No API quota consumed. Trigger once at startup and cache the result.
+Returns metadata for all 25 supported species — display names, multilingual names (English, Swedish, Norwegian), categories, and risk thresholds. No authentication required. Trigger once at startup and cache the result.
 
 ## Example: close the windows when birch pollen is high
 
