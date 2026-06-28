@@ -27,16 +27,19 @@
                     btn.prop('disabled', false);
                 }
 
-                if (configNodeId) {
+                var apiKey = $('#node-config-input-apiKey').val();
+                var isPlaceholder = !apiKey || apiKey === '__CREDENTIAL_PLACEHOLDER__';
+
+                if (isPlaceholder && configNodeId) {
+                    // Existing deployed node — secret is not in the browser
                     $.ajax({
                         url: '/atmospore/test-node?configId=' + encodeURIComponent(configNodeId),
                         type: 'GET', headers: authHeader,
                         success: handleResult,
                         error: function(xhr) { status.css('color','#c00').text('✗ Request failed: ' + xhr.status); btn.prop('disabled', false); }
                     });
-                } else {
-                    var apiKey = $('#node-config-input-apiKey').val();
-                    if (!apiKey) { status.css('color','#c00').text('Enter an API key first.'); btn.prop('disabled', false); return; }
+                } else if (!isPlaceholder) {
+                    // New node or user has typed a new key — test raw credentials
                     $.ajax({
                         url: '/atmospore/test-key', method: 'POST',
                         contentType: 'application/json', headers: authHeader,
@@ -44,6 +47,9 @@
                         success: handleResult,
                         error: function(xhr) { status.css('color','#c00').text('✗ Request failed: ' + xhr.status); btn.prop('disabled', false); }
                     });
+                } else {
+                    status.css('color','#c00').text('Enter an API key first.');
+                    btn.prop('disabled', false);
                 }
             });
         },
